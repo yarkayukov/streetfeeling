@@ -1,0 +1,337 @@
+html, body {
+    overflow-x: hidden; /* Запрещает горизонтальную прокрутку на всем сайте */
+    width: 100%;
+    position: relative;
+}
+
+:root {
+    --bg-dark: #121212;
+    --bg-card: #1e1e1e;
+    --text-main: #f5f5f5;
+    --accent: #FFD700;
+    --accent-hover: #ffea00;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+/* Кастомное выделение текста */
+::selection {
+    background-color: var(--accent);
+    color: var(--bg-dark);
+}
+
+/* Кастомный ползунок прокрутки (скроллбар) */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-hover);
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Typography */
+h1 { font-size: 4rem; line-height: 1.1; margin-bottom: 20px; text-transform: uppercase; font-weight: 900; }
+h2 { font-size: 2.5rem; margin-bottom: 40px; text-align: center; color: var(--accent); }
+/* Неоновое мерцание для акцентного слова */
+.highlight { 
+    color: var(--accent); 
+    animation: neon-flicker 3s infinite alternate;
+}
+
+@keyframes neon-flicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        text-shadow: 0 0 10px rgba(255, 215, 0, 0.5), 0 0 20px rgba(255, 215, 0, 0.3);
+        opacity: 1;
+    }
+    20%, 24%, 55% {
+        text-shadow: none;
+        opacity: 0.4;
+    }
+}
+
+
+/* Buttons */
+.btn-primary, .btn-secondary {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+    border: none;
+}
+.btn-primary {
+    background-color: var(--accent);
+    color: var(--bg-dark);
+}
+.btn-primary:hover { background-color: var(--accent-hover); transform: translateY(-2px); }
+.btn-secondary {
+    background-color: transparent;
+    color: var(--accent);
+    border: 2px solid var(--accent);
+}
+.btn-secondary:hover { background-color: var(--accent); color: var(--bg-dark); }
+.btn-large { padding: 15px 40px; font-size: 1.1rem; }
+
+/* Header */
+.header {
+    background-color: rgba(18, 18, 18, 0.95);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    padding: 15px 0;
+    border-bottom: 1px solid #333;
+}
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.logo { font-size: 1.5rem; font-weight: 900; color: var(--accent); letter-spacing: 1px; }
+.nav-menu a { color: var(--text-main); text-decoration: none; margin-left: 30px; font-weight: 700; transition: color 0.3s; }
+.nav-menu a:hover { color: var(--accent); }
+/* Жестко задаем темный цвет текста для кнопки в меню, чтобы перебить белые ссылки */
+.nav-menu a.btn-primary {
+    color: var(--bg-dark); 
+}
+
+/* При наведении текст тоже должен оставаться темным и читаемым */
+.nav-menu a.btn-primary:hover {
+    color: var(--bg-dark);
+}
+
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 80px;
+    
+    /* 1. Сначала задаем картинку из твоей папки и затемняющий градиент */
+    background-image: linear-gradient(rgba(18, 18, 18, 0.7), rgba(18, 18, 18, 0.9)), url('bg.jpg');
+    
+    /* 2. Говорим картинке растянуться на весь экран */
+    background-size: cover;
+    
+    /* 3. Центрируем её */
+    background-position: center;
+    
+    /* 4. Запрещаем размножаться плиткой */
+    background-repeat: no-repeat;
+}
+
+
+.hero p { font-size: 1.2rem; max-width: 600px; margin-bottom: 40px; }
+
+/* About Section */
+.about { padding: 100px 0; background-color: #1a1a1a; }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+.feature-card {
+    background: var(--bg-card);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+}
+.feature-img {
+    height: 200px;
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+}
+.feature-text { padding: 25px; }
+.feature-text h3 { margin-bottom: 10px; color: var(--accent); }
+
+/* Tours Section */
+.tours { padding: 100px 0; }
+.tour-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+/* Обновленная карточка: делаем её гибкой колонкой */
+.tour-card { 
+    background: var(--bg-card); 
+    padding: 40px 30px; 
+    border-radius: 8px; 
+    text-align: center; 
+    border: 1px solid #333; 
+    transition: transform 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.tour-card:hover { 
+    transform: translateY(-10px); 
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.15); /* Желтое свечение */
+    border-color: var(--accent);
+}
+
+
+/* Это магическое свойство прижмет все кнопки к самому низу карточки */
+.tour-card button {
+    margin-top: auto;
+}
+
+.highlight-card { border-color: #333; position: relative; } 
+.tour-header { font-size: 1.5rem; font-weight: 700; margin-bottom: 15px; }
+.tour-price { font-size: 2rem; color: var(--accent); font-weight: 900; margin-bottom: 25px; }
+.tour-price span { font-size: 1rem; color: #888; font-weight: 400; }
+.tour-features { list-style: none; margin-bottom: 30px; text-align: left; }
+.tour-features li { padding: 10px 0; border-bottom: 1px solid #333; color: #ccc; }
+
+/* Booking Section */
+.booking-section { 
+    padding: 100px 0; 
+    /* Добавляем картинку и плотное затемнение (85-95%), чтобы поля ввода хорошо читались */
+    background: linear-gradient(rgba(18, 18, 18, 0.85), rgba(18, 18, 18, 0.95)), 
+                url('form-bg.jpg') center/cover no-repeat;
+}
+.booking-form { max-width: 500px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+.booking-form input, .booking-form select { width: 100%; padding: 15px; border: 1px solid #333; background: var(--bg-dark); color: white; border-radius: 4px; font-size: 1rem; }
+.booking-form input:focus, .booking-form select:focus { outline: none; border-color: var(--accent); }
+
+/* Footer */
+footer { background: var(--bg-dark); padding: 50px 0; text-align: center; border-top: 1px solid #333; }
+footer .logo { margin-bottom: 15px; }
+footer p { color: #888; }
+/* Классы для анимации при скролле */
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease-out;
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    h1 { font-size: 2.2rem; }
+    h2 { font-size: 1.6rem; margin-bottom: 30px; } 
+
+    /* Показываем гамбургер */
+    .hamburger {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        cursor: pointer;
+        z-index: 1001; /* Чтобы был поверх всего */
+    }
+
+    .hamburger span {
+        display: block;
+        width: 28px;
+        height: 3px;
+        background-color: var(--accent);
+        transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    /* Анимация превращения в крестик */
+    .hamburger.active span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+    /* Переделываем меню в мобильное выпадающее */
+    .nav-menu {
+        display: flex; 
+        position: fixed;
+        left: -100%; /* Изначально спрятано слева */
+        top: 0;
+        flex-direction: column;
+        background-color: rgba(18, 18, 18, 0.98);
+        width: 100%;
+        height: 100vh;
+        text-align: center;
+        transition: 0.4s ease-in-out;
+        padding-top: 100px;
+        gap: 40px;
+        backdrop-filter: blur(10px);
+    }
+
+    .nav-menu.active {
+        left: 0; /* Показываем меню */
+    }
+
+    .nav-menu a {
+        margin: 0;
+        font-size: 1.8rem;
+        font-weight: 900;
+        text-transform: uppercase;
+    }
+
+    /* Кнопка "Забронировать" в мобильном меню */
+
+/* Кнопка в мобильном меню */
+.nav-menu a.btn-primary {
+    padding: 15px 10px; /* Уменьшаем внутренние отступы, чтобы дать место буквам */
+    font-size: 1.4rem;  /* Немного уменьшаем сам шрифт специально для этой кнопки */
+    white-space: nowrap; /* Запрещаем перенос, чтобы слово не разрывалось */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 95%;         /* Кнопка займет почти всю ширину экрана */
+    margin: 0 auto;
+}
+
+
+}
+
+
+/* Делаем иконку календаря видимой (белой) в темной теме */
+.booking-form input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+    opacity: 0.8;
+}
+
+.booking-form input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+}
+/* Бегущая строка */
+.marquee-container {
+    width: 100%;
+    background-color: var(--accent);
+    color: var(--bg-dark);
+    padding: 15px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    border-top: 2px solid #000;
+    border-bottom: 2px solid #000;
+}
+
+.marquee-content {
+    display: inline-block;
+    font-size: 1.2rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    animation: scroll 15s linear infinite;
+}
+
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}

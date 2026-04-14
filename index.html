@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreetFeeling | Нетуристическая Москва</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+    <div class="container nav-container">
+        <div class="logo">StreetFeeling</div>
+        
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <nav class="nav-menu" id="nav-menu">
+            <a href="#about">О нас</a>
+            <a href="#tours">Форматы</a>
+            <a href="#booking" class="btn-primary">Забронировать</a>
+        </nav>
+    </div>
+</header>
+
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Почувствуй<br><span class="highlight">Изнанку</span> Города</h1>
+            <p>Мы исследуем и показываем «другой» город — скрытый от первого взгляда. Дворы, стрит-арт и локальные истории.</p>
+            <a href="#tours" class="btn-primary btn-large">Выбрать формат</a>
+        </div>
+    </section>
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <span>СТРИТ-АРТ • СКРЫТЫЕ ДВОРЫ • ИЗНАНКА МОСКВЫ • АТМОСФЕРА ГОРОДА •</span>
+            <span>СТРИТ-АРТ • СКРЫТЫЕ ДВОРЫ • ИЗНАНКА МОСКВЫ • АТМОСФЕРА ГОРОДА •</span>
+            <span>СТРИТ-АРТ • СКРЫТЫЕ ДВОРЫ • ИЗНАНКА МОСКВЫ • АТМОСФЕРА ГОРОДА •</span>
+        </div>
+    </div>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2>О нас</h2>
+            <div class="features">
+                <div class="feature-card reveal">
+                    <div class="feature-img" style="background-image: url('1.jpeg');"></div>
+                    <div class="feature-text">
+                        <h3>Эмоциональный досуг</h3>
+                        <p>Мы даем не сухую информацию, а ощущение города и полное погружение в его атмосферу.</p>
+                    </div>
+                </div>
+                
+                <div class="feature-card reveal">
+                    <div class="feature-img" style="background-image: url('2.jpg');"></div>
+                    <div class="feature-text">
+                        <h3>Уникальность</h3>
+                        <p>Мы сознательно уходим от парадных фасадов, чтобы показать подлинную urban-cреду через архитектуру повседневности и стрит-арт.</p>
+                    </div>
+                </div>
+                
+                <div class="feature-card reveal">
+                    <div class="feature-img" style="background-image: url('3.png');"></div>
+                    <div class="feature-text">
+                        <h3>Сообщество</h3>
+                        <p>Мы создаем среду для единомышленников и постоянную аудиторию, которая участвует в развитии проекта.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <section id="tours" class="tours">
+        <div class="container">
+            <h2>Наши форматы</h2>
+            <div class="tour-grid">
+                <div class="tour-card reveal">
+                    <div class="tour-header">Пешие группы</div>
+                    <div class="tour-price">от 2 500 ₽ <span>/ чел</span></div>
+                    <ul class="tour-features">
+                        <li>Группы 10-15 человек</li>
+                        <li>Дворы и стрит-арт</li>
+                        <li>Продолжительность 2-3 часа</li>
+                    </ul>
+                    <button class="btn-secondary" onclick="openBooking('Пешая групповая')">Выбрать</button>
+                </div>
+
+                <div class="tour-card reveal">
+                    <div class="tour-header">Вело-прогулки</div>
+                    <div class="tour-price">от 2 000 ₽ <span>/ чел</span></div>
+                    <ul class="tour-features">
+                        <li>Группы 7-10 человек</li>
+                        <li>Динамичный маршрут</li>
+                        <li>Велосипеды можно свои/аренда</li>
+                    </ul>
+                    <button class="btn-secondary" onclick="openBooking('Вело-экскурсия')">Выбрать</button>
+                </div>
+
+                <div class="tour-card highlight-card reveal">
+                    <div class="tour-header">Индивидуально</div>
+                    <div class="tour-price">от 8 000 ₽ <span>/ группа</span></div>
+                    <ul class="tour-features">
+                        <li>До 4-х человек</li>
+                        <li>Персональный гид</li>
+                        <li>Гибкий маршрут</li>
+                    </ul>
+                    <button class="btn-secondary" onclick="openBooking('Индивидуальная')">Выбрать</button>
+                </div>
+
+                <div class="tour-card reveal">
+                    <div class="tour-header">B2B & Тимбилдинг</div>
+                    <div class="tour-price">от 40 000 ₽</div>
+                    <ul class="tour-features">
+                        <li>До 30-50 человек</li>
+                        <li>Разработка квеста</li>
+                        <li>Работа нескольких гидов</li>
+                    </ul>
+                    <button class="btn-secondary" onclick="openBooking('Корпоративная')">Запросить</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="booking" class="booking-section">
+        <div class="container">
+            <h2>Забронировать эмоции</h2>
+            <form id="bookingForm" class="booking-form">
+                <input type="text" id="name" placeholder="Ваше имя" required>
+                <input type="tel" id="phone" placeholder="Телефон" required>
+                <select id="tourType" required>
+                    <option value="" disabled selected>Выберите формат</option>
+                    <option value="Пешая групповая">Пешая групповая (от 2500 руб)</option>
+                    <option value="Вело-экскурсия">Вело-экскурсия (от 2000 руб)</option>
+                    <option value="Индивидуальная">Индивидуальный тур (от 8000 руб)</option>
+                    <option value="Корпоративная">Корпоративное событие</option>
+                </select>
+                <input type="date" id="date" required>
+                <button type="submit" class="btn-primary btn-large">Оставить заявку</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="logo">StreetFeeling</div>
+            <p>Москва, 2026</p>
+            <p>Открой непарадный город вместе с нами.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
